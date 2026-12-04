@@ -19,6 +19,7 @@
 #   CUDA_ARCH         86                      source-fallback -DCMAKE_CUDA_ARCHITECTURES
 #   JOBS              nproc                   source-fallback build parallelism (capped at 32)
 #   STRATA_SKIP_APT   0                       set 1 when the image already has the toolchain
+#   SKIP_RELEASE      0                       skip the download and always build from source
 #   FORCE_REBUILD     0                       ignore an installed tree and rebuild/download
 #
 # Outputs (same format as the other qwen4 onstart scripts):
@@ -152,10 +153,14 @@ ensure_venv() {
 # --- 3. fast path: release asset ------------------------------------------
 MODE=""
 try_release() {
+  if [ "${SKIP_RELEASE:-0}" = "1" ]; then
+    phase "release skipped (SKIP_RELEASE=1)"
+    return 1
+  fi
   local url="https://github.com/$REPO/releases/download/$TAG/$ASSET"
   local code stage cand
   phase "release probe"
-  code=$(curl -sSIL --connect-timeout 15 --max-time 60 -o /dev/null -w '%{http_code}' "$url" 2>/dev/null || echo 000)
+  code=$(curl -sSIL --connect-timeout 15 --max-time 60 -o /dev/null -w '%{http_code}' "$url" 2>/dev/null) || code=000
   if [ "$code" != "200" ]; then
     phase "release absent (HTTP $code)"
     return 1

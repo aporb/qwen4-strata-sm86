@@ -4,7 +4,10 @@ Prebuilt **Strata `q4_lite`** engine + Terminal for **Qwen4-35B-A3B** on NVIDIA 
 (RTX A6000 48 GB, RTX 3090 24 GB), built against **CUDA 12.8**.
 
 The point is Vast.ai spin-up: a template downloads one tarball and extracts it instead of
-compiling the engine and the vision reader on every rental.
+compiling the engine and the vision reader on every rental. The consuming image must provide an
+NVIDIA driver and the CUDA 12.x runtime (`nvidia/cuda:12.8.*-devel-ubuntu24.04` is what the build
+used); if the runtime libraries are missing, `onstart-fast.sh` falls back to a source build, which
+also needs `nvcc`.
 
 > **Release status (2026-12-04):** the artifact is **not published yet** — the build is still
 > running. The `v1` release, asset name and download URLs below are the reserved contract;
@@ -112,6 +115,7 @@ Knobs (environment variables):
 | `CUDA_ARCH` | `86` | source-fallback architecture (also `native`) |
 | `JOBS` | `nproc` | build parallelism (capped at 32 in the fallback) |
 | `STRATA_SKIP_APT` | `0` | skip the apt step on an image that already has the toolchain |
+| `SKIP_RELEASE` | `0` | skip the download and always build from source |
 | `FORCE_REBUILD` | `0` | ignore an already-installed artifact and rebuild from source |
 
 Outputs, in the same format as the other qwen4 onstart scripts:
