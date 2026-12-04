@@ -66,18 +66,17 @@ done
 [ -x "$ROOT/build-q4lite/strata" ] || die "engine not executable: $ROOT/build-q4lite/strata"
 [ -x "$ROOT/build-vision/bin/strata-vision" ] || die "vision reader not executable: $ROOT/build-vision/bin/strata-vision"
 
-if [ ! -x "$ROOT/.venv/bin/python" ] && [ ! -x "$ROOT/terminal/.venv/bin/python" ]; then
-  die "no .venv/bin/python or terminal/.venv/bin/python under $ROOT"
-fi
-if [ -x "$ROOT/.venv/bin/python" ]; then
-  VENV_REL=.venv
-  VP=$ROOT/.venv/bin/python
-else
-  VENV_REL=terminal/.venv
-  VP=$ROOT/terminal/.venv/bin/python
-fi
-"$VP" -c 'import numpy, jinja2, regex, yaml, tqdm, requests, PIL, psutil' 2>/dev/null \
-  || die "venv at $VENV_REL cannot import the runtime packages (numpy jinja2 regex pyyaml tqdm requests pillow psutil)"
+VENV_REL=""
+VP=""
+for rel in .venv terminal/.venv; do
+  cand=$ROOT/$rel/bin/python
+  if [ -x "$cand" ] && "$cand" -c 'import numpy, jinja2, regex, yaml, tqdm, requests, PIL, psutil' 2>/dev/null; then
+    VENV_REL=$rel
+    VP=$cand
+    break
+  fi
+done
+[ -n "$VENV_REL" ] || die "no usable .venv or terminal/.venv under $ROOT (needs numpy jinja2 regex pyyaml tqdm requests pillow psutil)"
 
 # The binaries must start; --version touches no GPU.
 "$ROOT/build-q4lite/strata" --version >/dev/null 2>&1 || die "build-q4lite/strata --version failed"

@@ -69,6 +69,7 @@ phase() {
     "$1" "$hook" "$boot" "$(date -u +%H:%M:%SZ)" | tee -a "$TIMELINE"
 }
 rm -f "$BUILD_READY"
+printf '\n# %s  strata q4_lite sm_86 build-only (onstart-fast)\n' "$(date -u +%FT%TZ)" >> "$TIMELINE"
 phase "boot"
 
 [ "$BASE" = "strata" ] || die "install path must end in /strata (got $ROOT); the release venv assumes /workspace/strata"
@@ -249,9 +250,10 @@ build_source() {
 }
 
 # --- 5. install ------------------------------------------------------------
-if [ "${FORCE_REBUILD:-0}" != "1" ] && verify_tree "$ROOT" && PY=$(find_python); then
+if [ "${FORCE_REBUILD:-0}" != "1" ] && verify_tree "$ROOT"; then
   MODE=existing
   phase "artifact already installed"
+  ensure_venv
 else
   if ! try_release; then
     build_source
