@@ -173,7 +173,7 @@ download needs no token.
 
 Measured 2026-12-04 on RTX A6000 (instance 64034967): the source engine built in **820 s**,
 vision in another 9 s, and the full path (deps + venv + build + two quants) reached
-authenticated ready **30m51s after onstart began**. The artifact path removes the build and venv;
+authenticated ready **30m51s after rent**. The artifact path removes the build and venv;
 its components are measured (32 GB model download, ~40 s pack conversion, 22 s server load),
 but a fresh artifact-backed rent has not yet been timed end-to-end.
 
