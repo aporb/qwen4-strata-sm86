@@ -1,0 +1,4 @@
+*.tar.gz
+*.tgz
+*.log
+.DS_Store
