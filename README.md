@@ -9,9 +9,10 @@ NVIDIA driver and the CUDA 12.x runtime (`nvidia/cuda:12.8.*-devel-ubuntu24.04` 
 used); if the runtime libraries are missing, `onstart-fast.sh` falls back to a source build, which
 also needs `nvcc`.
 
-> **Release status (2026-12-04):** the artifact is **not published yet** — the build is still
-> running. The `v1` release, asset name and download URLs below are the reserved contract;
-> the SHA-256 and the measured spin-up numbers are filled in after the first upload.
+> **Release status (2026-12-04):** `v1` is published — 94 MB, built on an RTX A6000 with CUDA
+> 12.8 from the pinned PR head. The tarball contains the engine, the CPU vision tool, the terminal
+> server, `engine/data`, and the Python venv; it excludes models, packs, and run configs.
+> Template `qwen4-35b-a3b-a6000-strata` (825075) downloads it.
 
 ## Provenance
 
@@ -38,10 +39,14 @@ stays available at the pinned commit; redistribution here is under those terms.
 | release tag | `v1` |
 | asset | `qwen4-strata-sm86-cuda128.tar.gz` |
 | asset URL | `https://github.com/aporb/qwen4-strata-sm86/releases/download/v1/qwen4-strata-sm86-cuda128.tar.gz` |
-| size / SHA-256 | **TBD after upload** |
+| size / SHA-256 | **94 MB** / `8bdce651db5d4eea739295682cbe67f88ad8704b8b20dd57a051078772409e21` |
 
 GitHub's per-asset limit is 2 GiB; `upload-artifact.sh` refuses a larger tarball rather than
-publishing a truncated one.
+publishing a truncated one. The published asset is 94 MB.
+
+Measured components for a fresh rent (not yet timed end-to-end): artifact download + extract
+seconds to ~1 minute, 32 GB model download, ~40 s Qwen4 trunk split/pack, ~22 s server load.
+The source build it replaces took 820 s (13m40s) on the same host.
 
 ## Artifact layout
 
