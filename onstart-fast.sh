@@ -41,7 +41,7 @@ SRC_BRANCH=${SOURCE_BRANCH:-qwen4-35b-a3b}
 SRC_COMMIT=${STRATA_COMMIT:-ac85058cad203cbd5aa2ea726fe2156a162eb0ef}
 CUDA_ARCH=${CUDA_ARCH:-86}
 JOBS=${JOBS:-$(nproc 2>/dev/null || echo 8)}
-[ "$JOBS" -gt 32 ] && JOBS=32
+if [ "$JOBS" -gt 32 ]; then JOBS=32; fi
 
 TIMELINE=$WS/timeline.txt
 READY=$WS/READY

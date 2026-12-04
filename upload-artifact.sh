@@ -45,7 +45,7 @@ ASSET=${ARTIFACT_ASSET:-qwen4-strata-sm86-cuda128.tar.gz}
 OUT=${OUT:-$(dirname "$ROOT")/$ASSET}
 DRY_RUN=${DRY_RUN:-0}
 SKIP_UPLOAD=${SKIP_UPLOAD:-0}
-[ "$SKIP_UPLOAD" = "1" ] && DRY_RUN=1
+if [ "$SKIP_UPLOAD" = "1" ]; then DRY_RUN=1; fi
 
 case "$ROOT" in
   /*) ;;
