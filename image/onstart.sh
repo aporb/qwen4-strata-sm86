@@ -60,8 +60,8 @@ setsid nohup ../.venv/bin/python -m serve.server --engine strata --config $WS/st
 TS "server launched"
 for _ in $(seq 1 120); do
   if curl -sf -H "Authorization: Bearer $KEY" http://127.0.0.1:8080/v1/models >/dev/null; then
-    TS "authenticated /v1/models 200"; touch $WS/READY; TS "READY"; exit 0
+    TS "authenticated /v1/models 200"; touch $WS/READY; TS "READY"; exec sleep infinity
   fi
   sleep 5
 done
-TS "server did not become ready"; tail -40 $WS/strata-server.log; exit 1
+TS "server did not become ready"; tail -40 $WS/strata-server.log; exec sleep infinity
