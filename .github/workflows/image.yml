@@ -19,4 +19,4 @@ jobs:
           context: image
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository }}:1
+          tags: ghcr.io/${{ github.repository }}/runner:1
