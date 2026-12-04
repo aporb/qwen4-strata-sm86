@@ -88,7 +88,7 @@ esac
 mkdir -p "$(dirname "$OUT")"
 
 INCLUDES=("$BASE/build-q4lite" "$BASE/build-vision" "$BASE/terminal" "$BASE/LICENSE")
-[ -n "$VENV_REL" ] && INCLUDES+=("$BASE/$VENV_REL")
+if [ "$VENV_REL" = ".venv" ]; then INCLUDES+=("$BASE/.venv"); fi
 if [ -d "$ROOT/engine/data" ]; then
   INCLUDES+=("$BASE/engine/data")
 else
@@ -109,8 +109,12 @@ note "archive:  $OUT"
 note "creating archive ..."
 rm -f "$OUT"
 tar -C "$(dirname "$ROOT")" -czf "$OUT" \
-  --exclude='._*' --exclude='*/__pycache__' --exclude='*/__pycache__/*' --exclude='*.pyc' \
+  --exclude='._*' --exclude='__pycache__' --exclude='*/__pycache__' --exclude='*/__pycache__/*' --exclude='*.pyc' \
   --exclude='*.log' --exclude='*.gguf' --exclude='*.safetensors' --exclude='*.ninfer' \
+  --exclude='*/CMakeFiles' --exclude='*/CMakeFiles/*' \
+  --exclude='*.o' --exclude='*.obj' --exclude='*.a' --exclude='*.lib' \
+  --exclude='.ninja_deps' --exclude='.ninja_log' \
+  --exclude='CMakeCache.txt' --exclude='cmake_install.cmake' \
   --exclude="$BASE/models" --exclude="$BASE/models/*" \
   --exclude="$BASE/terminal/models" --exclude="$BASE/terminal/models/*" \
   --exclude="$BASE/packs" --exclude="$BASE/packs/*" \
