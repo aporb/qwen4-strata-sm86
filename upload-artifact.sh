@@ -42,7 +42,7 @@ ROOT=${1%/}
 REPO=${ARTIFACT_REPO:-aporb/qwen4-strata-sm86}
 TAG=${RELEASE_TAG:-v1}
 ASSET=${ARTIFACT_ASSET:-qwen4-strata-sm86-cuda128.tar.gz}
-OUT=${OUT:-$PWD/$ASSET}
+OUT=${OUT:-$(dirname "$ROOT")/$ASSET}
 DRY_RUN=${DRY_RUN:-0}
 SKIP_UPLOAD=${SKIP_UPLOAD:-0}
 [ "$SKIP_UPLOAD" = "1" ] && DRY_RUN=1
