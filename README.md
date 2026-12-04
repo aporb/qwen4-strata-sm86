@@ -12,7 +12,7 @@ also needs `nvcc`.
 > **Release status (2026-12-04):** `v1` is published — 94 MB, built on an RTX A6000 with CUDA
 > 12.8 from the pinned PR head. The tarball contains the engine, the CPU vision tool, the terminal
 > server, `engine/data`, and the Python venv; it excludes models, packs, and run configs.
-> Template `qwen4-35b-a3b-a6000-strata` (826075) downloads it.
+> Template `qwen4-35b-a3b-a6000-strata` (826088) downloads it.
 
 ## Provenance
 
