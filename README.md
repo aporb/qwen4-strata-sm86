@@ -171,18 +171,18 @@ download needs no token.
 
 ## Measured spin-up
 
-Build path (2026-12-04, RTX A6000): the comparable llama.cpp onstart spent **889 s** compiling
-after onstart began and reached an authenticated ready state **19m22s after rent**. The Strata
-build targeted here is the same order (~15 min for engine + vision + venv).
+Measured 2026-12-04 on RTX A6000 (instance 64034967): the source engine built in **820 s**,
+vision in another 9 s, and the full path (deps + venv + build + two quants) reached
+authenticated ready **30m51s after onstart began**. The artifact path removes the build and venv;
+its components are measured (32 GB model download, ~40 s pack conversion, 22 s server load),
+but a fresh artifact-backed rent has not yet been timed end-to-end.
 
-| path | build/compile | download+extract | wall to build-ready |
+| path | build/compile | download+extract | wall to authenticated ready |
 |---|---|---|---|
-| source build (fallback) | ~15 min (to be recorded) | — | **TBD** |
-| release `v1` | — | **TBD** | **TBD** |
+| source build (fallback) | **820 s** engine + 9 s vision | models + venv | **30m51s** (measured) |
+| release `v1` | none | 94 MB artifact + 32 GB model | ~6–8 min expected, not yet timed |
 
-This table is intentionally unfilled until the first release-backed onstart is measured. Record
-the win from `/workspace/timeline.txt` (`phase` deltas) and the rent timestamp, not from a
-different engine's numbers.
+Record a future run from `/workspace/timeline.txt` (`phase` deltas) and the rent timestamp.
 
 ## License
 
