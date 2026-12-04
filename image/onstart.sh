@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 WS=/workspace; T0=$(date +%s)
+mkdir -p "$WS"
 TS(){ echo "$(date -u +%FT%TZ) +$(( $(date +%s)-T0 ))s $*" | tee -a $WS/timeline.txt; }
 exec >>$WS/provision.log 2>&1
 TS "onstart begin"
